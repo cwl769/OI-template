@@ -25,7 +25,7 @@ void pushdown(int p, coord l, coord r) {
 }
 int chg(int p, coord l, coord r, coord pos, Data val) {
   coord mid = l + r >> 1; if (!p) p = newNode();
-  if(l == r) {pl[p].data = val;return p;}
+  if(l == r) {pl[p].data = val;return p;}pushdown(p, l, r);
   if(pos<=mid)pl[p].son[0]=chg(pl[p].son[0],l,mid,pos,val);
   else pl[p].son[1]=chg(pl[p].son[1], mid+1, r, pos, val);
   pushup(p);return p;
